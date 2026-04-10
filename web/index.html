@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuickRecorder - 快捷记录器</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- 顶部导航栏 -->
+        <header class="top-nav">
+            <div class="date-display">
+                <i class="fas fa-calendar-alt"></i>
+                <span id="current-date"></span>
+            </div>
+            <div class="marquee-container">
+                <div class="marquee" id="marquee-text">欢迎使用 QuickRecorder</div>
+            </div>
+            <div class="nav-actions">
+                <button class="btn btn-secondary" id="random-quote-btn">
+                    <i class="fas fa-random"></i> 随机
+                </button>
+            </div>
+        </header>
+
+        <!-- 主内容区域 -->
+        <main class="main-content">
+            <!-- 左侧功能按钮面板 -->
+            <aside class="left-panel">
+                <div class="panel-section">
+                    <h3>统计</h3>
+                    <button class="btn btn-primary" id="stats-btn">
+                        <i class="fas fa-chart-bar"></i> 统计
+                    </button>
+                    <button class="btn btn-primary" id="year-heatmap-btn">
+                        <i class="fas fa-calendar"></i> 年度热力图
+                    </button>
+                </div>
+
+                <div class="panel-section">
+                    <h3>记录</h3>
+                    <button class="btn btn-primary" id="add-content-btn">
+                        <i class="fas fa-plus"></i> 添加内容块
+                    </button>
+                    <button class="btn btn-primary" id="add-time-btn">
+                        <i class="fas fa-clock"></i> 添加时间块
+                    </button>
+                </div>
+
+                <div class="panel-section">
+                    <h3>设置</h3>
+                    <button class="btn btn-primary" id="storage-btn">
+                        <i class="fas fa-folder"></i> 设置存储地址
+                    </button>
+                    <button class="btn btn-primary" id="color-btn">
+                        <i class="fas fa-palette"></i> 设置颜色
+                    </button>
+                    <button class="btn btn-primary" id="quote-btn">
+                        <i class="fas fa-quote-left"></i> 设置语录
+                    </button>
+                    <button class="btn btn-primary" id="switch-text-btn">
+                        <i class="fas fa-file-alt"></i> 新建/切换文本
+                    </button>
+                </div>
+
+                <div class="panel-section">
+                    <button class="btn btn-danger" id="close-btn">
+                        <i class="fas fa-times"></i> 关闭
+                    </button>
+                </div>
+            </aside>
+
+            <!-- 右侧内容区域 -->
+            <section class="right-container">
+                <!-- 搜索面板 -->
+                <div class="search-panel" id="search-panel">
+                    <div class="search-input-group">
+                        <input type="text" class="search-input" id="search-field" placeholder="搜索...">
+                        <button class="btn btn-search" id="search-btn">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+                    <div class="search-actions">
+                        <button class="btn btn-secondary" id="prev-btn">
+                            <i class="fas fa-arrow-up"></i>
+                        </button>
+                        <button class="btn btn-secondary" id="next-btn">
+                            <i class="fas fa-arrow-down"></i>
+                        </button>
+                        <button class="btn btn-secondary" id="clear-btn">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 文本编辑区域 -->
+                <div class="text-editor-section">
+                    <div class="editor-header">
+                        <h2>记录内容</h2>
+                        <div class="editor-actions">
+                            <button class="btn btn-primary" id="toggle-search-btn">
+                                <i class="fas fa-search"></i> 搜索
+                            </button>
+                        </div>
+                    </div>
+                    <div class="editor-container">
+                        <textarea class="text-editor" id="text-editor" placeholder="开始记录..."></textarea>
+                    </div>
+                    <div class="editor-footer">
+                        <button class="btn btn-success" id="save-edit-btn" style="display: none;">
+                            <i class="fas fa-save"></i> 确认修改
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 待办事项区域 -->
+                <div class="todo-section">
+                    <div class="todo-header">
+                        <h2>待办事项</h2>
+                    </div>
+                    <div class="todo-input-section">
+                        <div class="todo-input-group">
+                            <input type="text" class="todo-input" id="todo-content" placeholder="请输入待办内容">
+                            <input type="date" class="todo-date" id="todo-date">
+                        </div>
+                        <div class="todo-actions">
+                            <button class="btn btn-primary" id="add-todo-btn">
+                                <i class="fas fa-plus"></i> 添加待办
+                            </button>
+                            <button class="btn btn-secondary" id="edit-todo-btn">
+                                <i class="fas fa-edit"></i> 修改选中
+                            </button>
+                            <button class="btn btn-danger" id="delete-todo-btn">
+                                <i class="fas fa-trash"></i> 删除选中
+                            </button>
+                        </div>
+                    </div>
+                    <div class="todo-list-container">
+                        <textarea class="todo-list" id="todo-list" readonly></textarea>
+                    </div>
+                    <div class="todo-footer">
+                        <div class="days-left" id="days-left">距离最近截止日期剩余天数：-- 天</div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- 模态框 -->
+    <div class="modal" id="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modal-title">模态框标题</h3>
+                <button class="btn btn-close" id="modal-close">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body" id="modal-body">
+                <!-- 模态框内容将通过 JavaScript 动态加载 -->
+            </div>
+            <div class="modal-footer" id="modal-footer">
+                <!-- 模态框按钮将通过 JavaScript 动态加载 -->
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript 文件 -->
+    <script src="js/main.js"></script>
+</body>
+</html>
